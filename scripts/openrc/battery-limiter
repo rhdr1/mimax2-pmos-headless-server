@@ -1,0 +1,8 @@
+#!/sbin/openrc-run
+name="battery-limiter"
+description="Best-effort battery charge limiter (ICL throttle ~90%)"
+command="/usr/local/bin/battery-limiter.sh"
+command_user="root"
+supervisor="supervise-daemon"
+pidfile="/run/battery-limiter.pid"
+depend() { after local; }

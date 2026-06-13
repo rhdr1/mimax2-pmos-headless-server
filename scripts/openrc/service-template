@@ -1,0 +1,31 @@
+#!/sbin/openrc-run
+# Template service OpenRC andal (pola dari deploy nyata: supervised + self-heal).
+# Ganti placeholder <...> sesuai app-mu. Taruh di /etc/init.d/<nama>, chmod +x,
+# rc-update add <nama> default.
+#
+# Untuk never-give-up self-heal, set respawn_max=0 di /etc/rc.conf
+# (supervise-daemon akan respawn tanpa batas, bukan menyerah setelah N kali).
+
+name="<nama-service>"
+command="<path-ke-binary>"
+command_args="<argumen>"
+command_background=yes
+pidfile="/run/${RC_SVCNAME}.pid"
+output_log="/var/log/${RC_SVCNAME}.log"
+error_log="/var/log/${RC_SVCNAME}.log"
+supervisor="supervise-daemon"            # auto-restart kalau proses mati
+export HOME="/root"                       # set env yang dibutuhkan app-mu di sini
+
+depend() {
+    need net
+    after firewall
+}
+
+# OPSIONAL — healthcheck untuk app yang fork child / listener terpisah:
+# supervise-daemon hanya melacak proses utama, bukan child. Kalau app-mu listen di
+# port tapi prosesnya bisa "hidup tapi nge-hang", tambahkan healthcheck di bawah ini.
+# healthcheck_timer=30
+# healthcheck_delay=60
+# healthcheck() {
+#     wget -qO- --timeout=8 http://127.0.0.1:<port>/<endpoint-sehat> >/dev/null 2>&1
+# }

@@ -1,0 +1,13 @@
+#!/bin/sh
+# net-watchdog — jaring pengaman akses remote untuk HP headless.
+# Hanya start service kalau mati; tidak melawan admin yang sengaja menghentikannya.
+#
+# INSTALL:
+#   install -m 0755 net-watchdog /etc/periodic/15min/net-watchdog
+#   # crond MATI secara default di postmarketOS — tanpa ini watchdog tak pernah jalan:
+#   rc-update add crond default && rc-service crond start
+
+rc-service networkmanager status >/dev/null 2>&1 || rc-service networkmanager start
+rc-service tailscale status >/dev/null 2>&1 || rc-service tailscale start
+# tailscale up tanpa authkey (state tersimpan) — hanya kalau daemon hidup tapi belum konek
+/usr/bin/tailscale status >/dev/null 2>&1 || /usr/bin/tailscale up >/dev/null 2>&1
