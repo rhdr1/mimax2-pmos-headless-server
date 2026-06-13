@@ -9,7 +9,7 @@
 name="<nama-service>"
 command="<path-ke-binary>"
 command_args="<argumen>"
-command_background=yes
+command_background=yes                    # GOTCHA: untuk sebagian app ini gagal ("failed to start") — hapus baris ini & jalankan foreground di bawah supervise-daemon (lihat docs/04-services-openrc.md)
 pidfile="/run/${RC_SVCNAME}.pid"
 output_log="/var/log/${RC_SVCNAME}.log"
 error_log="/var/log/${RC_SVCNAME}.log"
