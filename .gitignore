@@ -1,0 +1,12 @@
+# staging berisi script mentah dari HP (belum di-scrub) — jangan pernah commit
+_staging/
+# artefak/secret yang tak boleh masuk
+*.img
+*.db
+*.sqlite
+*.state
+*.key
+id_ed25519*
+id_rsa*
+*.env
+.env
